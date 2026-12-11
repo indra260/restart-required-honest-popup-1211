@@ -2,10 +2,12 @@
 
 import os
 
+# Duel winner (v2, 23.5/25 vs incumbent 22.0): the trade is stated
+# plainly -- one invisible bug fixed, one nearly finished render
+# destroyed 41 seconds from done. 128 characters, twist last.
 LINE = (
-    "Restart required. You hit 'Remind me later' 17 times, so I'm back "
-    "at 11:59, mid-screen-share, to close all 47 unsaved tabs in front of "
-    "23 coworkers."
+    "Restart required. The update fixes 1 bug you'll never notice and "
+    "will cost you the 38-minute render that finishes in 41 seconds."
 )
 
 
@@ -13,6 +15,7 @@ def main() -> None:
     # Gate: one plain-text line of 1 to 199 characters.
     assert 1 <= len(LINE) <= 199
     assert "\n" not in LINE
+    assert LINE.strip()
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(LINE)
