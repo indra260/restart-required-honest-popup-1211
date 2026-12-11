@@ -2,26 +2,28 @@
 
 import os
 
-# Duel v4 winner (23.5/25 vs incumbent calibrated 20.5/25): autosave
-# protected 39 of 40 tabs, and the popup itself is covering Save on
-# the fortieth -- the only one with words in it. 124 characters,
-# twist last, nothing after the punchline.
+# Duel winner v5 (23/25 vs the rejected v4 line calibrated at
+# 20.5/25): the popup admits Postpone never cancels the restart, it
+# only moves the ambush to the worst possible moment -- minute three
+# of your presentation, when the room is watching and there is no
+# graceful way to click anything. The corporate verb "reschedules"
+# collides with "ambush", the semicolon holds the beat, and the twist
+# lands last with nothing after it.
 LINE = (
-    "Restart required. Autosave protected 39 of your 40 tabs; "
-    "we're covering Save on the fortieth, the only one with "
-    "words in it."
+    "Restart required. Postpone still works; it just reschedules "
+    "the ambush for minute three of your presentation."
 )
 
 
 def main() -> None:
     # Gate: one plain-text line of 1 to 199 characters, not blank.
-    # Exact length pinned so a stray edit cannot drift the entry.
-    assert len(LINE) == 124
+    # The exact length is pinned so a stray edit cannot drift the entry.
+    assert len(LINE) == 109
     assert 1 <= len(LINE) <= 199
     assert "\n" not in LINE
     assert LINE.strip()
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as handle:
         handle.write(LINE)
 
 
